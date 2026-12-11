@@ -1,0 +1,751 @@
+# TECHNICAL PROPOSAL
+
+## PARCELLINK MALAWI
+### An Integrated Digital Postal and Courier Management and Regulatory Intelligence Platform
+
+**Submitted to:** Malawi Communications Regulatory Authority (MACRA)
+
+**Challenge:** 2026 Build Digital Innovation Challenge
+
+**Challenge Reference:** MACRA/ICT4D/DPCRIS/2026/12/01
+
+**Submitted by:** ParcelLink Malawi Innovation Team
+
+**Team Leader:** Hassan Zamin
+
+**Submission Date:** [Insert Date]
+
+---
+
+# 1. EXECUTIVE SUMMARY
+
+ParcelLink Malawi is a proposed integrated digital postal and courier management and regulatory intelligence platform designed to modernise postal and courier operations in Malawi.
+
+The proposed solution responds to the need for improved operational parcel tracking, regulatory visibility, licensing monitoring, financial assurance, compliance management and consumer protection within the postal and courier sector.
+
+The platform will connect courier operators, delivery agents, customers and the Malawi Communications Regulatory Authority (MACRA) through a secure, centralised and multi-tenant digital ecosystem.
+
+ParcelLink Malawi will consist of five interconnected technical layers:
+
+1. Field Application Layer – An Android application for courier agents to register parcels, scan QR codes and barcodes, capture delivery events and operate offline.
+2. Core Platform Layer – A secure backend responsible for parcel management, operator isolation, compliance processing, licensing visibility and service standards.
+3. API Integration Layer – A secure integration framework connecting existing courier systems and MACRA's licensing infrastructure.
+4. Consumer Connection Layer – Customer-facing tracking applications, automated notifications and an identity-verified AI chatbot.
+5. Regulatory Oversight Layer – A central command-centre dashboard providing operational analytics, compliance monitoring and explainable AI-supported alerts.
+
+The platform will adopt an API-first, modular and scalable architecture, allowing courier operators with different levels of technological capacity to participate.
+
+The project will prioritise security, privacy, reliability, interoperability and usability while addressing local connectivity challenges through offline-first mobile functionality.
+
+Our goal is to deliver a practical, secure and sustainable digital platform that improves operational efficiency for courier operators, strengthens MACRA's regulatory oversight and provides customers with transparent and reliable parcel-tracking services.
+
+# 2. BACKGROUND AND PROBLEM STATEMENT
+
+Postal and courier services play an important role in facilitating trade, communication and the movement of goods in Malawi.
+
+However, fragmented operational systems, inconsistent parcel tracking practices, manual reporting processes and limited real-time regulatory visibility can make it difficult for regulators, operators and consumers to access reliable information.
+
+The absence of an integrated information-sharing environment can also affect the ability to monitor operator performance, identify service delays, assess compliance and respond to consumer complaints.
+
+ParcelLink Malawi proposes to address these challenges by introducing a connected digital platform that brings operational parcel information and regulatory monitoring into one coordinated environment.
+
+The platform will support the transition from fragmented and periodic reporting towards structured, event-based and digitally accessible information management.
+
+# 3. PROJECT OBJECTIVES
+
+## 3.1 General Objective
+
+To design and develop an integrated digital postal and courier regulatory information platform that improves parcel tracking, regulatory monitoring, operator compliance and consumer protection in Malawi.
+
+## 3.2 Specific Objectives
+
+1. Develop an offline-capable Android application for courier agents to register and track parcels.
+2. Establish a secure central platform for managing courier operators, parcel records and regulatory information.
+3. Implement a multi-tenant architecture that ensures the separation and protection of operator data.
+4. Develop secure API integration mechanisms for connecting existing courier platforms and MACRA licensing systems.
+5. Provide customers with real-time parcel-tracking information and automated notifications.
+6. Introduce an identity-verified AI chatbot for customer tracking assistance.
+7. Develop a regulatory dashboard for monitoring operator performance, licensing status and compliance indicators.
+8. Implement an explainable notification and alert engine for identifying potential service-standard violations.
+9. Establish reliable reporting, audit logging and data-management mechanisms.
+
+# 4. PROPOSED SOLUTION
+
+ParcelLink Malawi will operate as one integrated platform comprising five technical operational layers.
+
+## 4.1 Layer One: Capture – Field Application
+
+The field application will provide courier agents with a secure mobile interface for managing parcel registration and delivery activities.
+
+### Main features
+
+- Secure agent authentication.
+- Agent and operator identification.
+- Parcel registration.
+- Sender and receiver information capture.
+- Unique parcel tracking number generation.
+- QR code and barcode generation.
+- Barcode and QR code scanning.
+- Parcel collection and dispatch recording.
+- Delivery-status updates.
+- Proof-of-delivery capture.
+- Timestamped operational records.
+- Offline parcel-event recording.
+- Automatic background synchronisation.
+
+### Offline-first functionality
+
+The Android application will use local encrypted storage to temporarily retain parcel records and tracking events when internet connectivity is unavailable.
+
+Once connectivity is restored, a synchronisation service will securely transmit queued records to the central platform.
+
+The synchronisation mechanism will implement:
+
+- Persistent event queues.
+- Automatic retry mechanisms.
+- Duplicate-event prevention.
+- Server-side validation.
+- Synchronisation status monitoring.
+- Conflict detection and resolution.
+
+Each tracking event will have a unique event identifier to prevent duplicate processing.
+
+The application will use Kotlin and Jetpack Compose.
+
+## 4.2 Layer Two: Engine – Core Platform Backend
+
+The central platform will provide the business logic and data-management capabilities required by the ecosystem.
+
+### A. Multi-tenant operator management
+
+Each courier operator will receive an isolated organisational account.
+
+The architecture will ensure that one operator cannot access another operator's confidential information.
+
+Tenant separation will be enforced through authenticated user context, server-side authorisation, database-level controls and tenant-scoped queries.
+
+### B. Parcel management
+
+The platform will maintain the complete parcel lifecycle, including:
+
+- Parcel registration.
+- Collection.
+- Sorting and processing.
+- Dispatch.
+- Transit.
+- Arrival at destination facility.
+- Out-for-delivery.
+- Successful delivery.
+- Failed delivery.
+- Return-to-sender processing.
+
+Every status change will generate a timestamped tracking event.
+
+### C. Compliance processing
+
+The compliance module will evaluate operator records against applicable regulatory requirements and configured compliance rules.
+
+It will support:
+
+- Operator licensing visibility.
+- Licence expiry monitoring.
+- Compliance record management.
+- Revenue and financial assurance information.
+- Operator performance reporting.
+- Compliance alerts.
+- Audit trails.
+
+### D. Service Standards Engine
+
+The service standards engine will support configurable delivery-time commitments according to applicable service types, routes and regulatory requirements.
+
+It will identify parcels that are:
+
+- On time.
+- Approaching their delivery deadline.
+- Delayed.
+- At risk of breaching configured service standards.
+
+The thresholds will be configurable by authorised users rather than permanently hardcoded.
+
+## 4.3 Layer Three: Bridge – API Integration
+
+ParcelLink Malawi will provide a secure integration framework for connecting external courier systems and MACRA's licensing infrastructure.
+
+### A. REST API integration
+
+The backend will expose versioned REST APIs using JSON data exchange.
+
+Proposed API groups include:
+
+- Authentication API.
+- Operator management API.
+- Parcel registration API.
+- Parcel tracking API.
+- Tracking events API.
+- Licensing verification API.
+- Compliance reporting API.
+- Notifications API.
+
+### B. CSV integration
+
+For operators without existing APIs, the platform will support structured CSV imports.
+
+Imported records will undergo:
+
+- File validation.
+- Mandatory field checking.
+- Data-type validation.
+- Duplicate detection.
+- Operator identification.
+- Error reporting.
+- Import-result logging.
+
+### C. MACRA licensing integration
+
+The platform will provide a licensing integration adapter capable of retrieving and validating operator licensing information.
+
+The implementation will depend on the available MACRA licensing interfaces, approved credentials and authorised access arrangements.
+
+The platform will support synchronisation of valid, expired and suspended licensing records.
+
+It will not assume access to MACRA's internal systems without formal authorisation.
+
+## 4.4 Layer Four: Connect – End-user Tracking
+
+This layer will provide customers with convenient access to parcel information.
+
+### A. Consumer tracking portal
+
+Customers will be able to enter their parcel tracking number and view available tracking information.
+
+The portal will provide:
+
+- Parcel registration information.
+- Current delivery status.
+- Tracking history.
+- Relevant delivery milestones.
+- Expected delivery information where available.
+- Complaint submission.
+- Supporting evidence uploads.
+
+Sensitive sender and receiver information will not be publicly exposed.
+
+### B. Consumer applications
+
+The proposed solution will support Android and iOS consumer applications.
+
+The applications will enable customers to:
+
+- Track parcels.
+- Manage notification preferences.
+- Receive delivery updates.
+- View delivery history.
+- Lodge complaints.
+- Submit supporting evidence.
+- Record satisfaction feedback.
+
+### C. Multi-channel notifications
+
+The notification service will support:
+
+- SMS.
+- WhatsApp.
+- Email.
+- In-application notifications.
+
+Notifications will be triggered by verified tracking events and configured delivery conditions.
+
+### D. Identity-verified AI chatbot
+
+ParcelLink Malawi will provide a conversational AI assistant for customer tracking support.
+
+The chatbot will:
+
+- Assist customers with parcel tracking.
+- Explain delivery statuses.
+- Respond to common service questions.
+- Guide customers through complaint submission.
+- Support English and provide a proposed Chichewa language option.
+
+Parcel-specific information will only be disclosed after appropriate identity verification.
+
+The AI assistant will retrieve information through authorised backend services and will not independently invent delivery statuses or parcel locations.
+
+## 4.5 Layer Five: Response – Regulatory Oversight
+
+A central MACRA dashboard will provide authorised regulatory officers with operational and compliance information.
+
+### Main dashboard indicators
+
+- Total registered parcels.
+- Total active courier operators.
+- Operator licensing status.
+- Parcels currently in transit.
+- Successfully delivered parcels.
+- Delayed parcels.
+- Failed deliveries.
+- Consumer complaints.
+- Operator service performance.
+- Compliance alerts.
+- Revenue assurance indicators.
+
+### Explainable AI notification engine
+
+The system will combine configurable business rules with AI-assisted analysis to identify potentially unusual operational patterns.
+
+Examples include:
+
+- Repeated delivery delays.
+- Unresolved customer complaints.
+- Expired operator licences.
+- Missing tracking events.
+- Unusual operational reporting patterns.
+- Potential service-standard violations.
+
+Every alert will contain:
+
+1. The identified issue.
+2. The affected operator or parcel.
+3. The supporting data.
+4. The applicable rule or threshold.
+5. The date and time of detection.
+6. A recommended action.
+7. The review status.
+
+Automated alerts will not independently impose regulatory penalties. Authorised MACRA officers will retain control over regulatory decisions.
+
+# 5. SYSTEM ARCHITECTURE AND TECHNOLOGY STACK
+
+## 5.1 Proposed Architecture
+
+The platform will adopt a modular, API-first architecture consisting of the following components:
+
+1. Presentation Layer.
+2. API Gateway and Authentication Layer.
+3. Application Services Layer.
+4. Integration Layer.
+5. Data Management Layer.
+6. Notification and Analytics Layer.
+
+The architecture will support secure communication between mobile applications, web portals, external operator systems and the central regulatory platform.
+
+## 5.2 Proposed Technology Stack
+
+| Component | Proposed Technology |
+|---|---|
+| Web frontend | React.js |
+| Android application | Kotlin and Jetpack Compose |
+| Backend | Node.js and Express.js |
+| Database | PostgreSQL |
+| API communication | REST and JSON |
+| Authentication | JWT/OAuth 2.0-compatible architecture |
+| QR/barcode | ZXing |
+| Mapping | OpenStreetMap or Google Maps |
+| AI services | Controlled LLM integration |
+| Analytics | Recharts |
+| Version control | Git and GitHub |
+| Hosting | Secure cloud infrastructure |
+| Notifications | Approved SMS, WhatsApp and email providers |
+
+Technology choices will be reviewed against MACRA's complete technical requirements before implementation.
+
+# 6. DATABASE DESIGN
+
+The central database will use PostgreSQL and a relational data model.
+
+The proposed core entities include:
+
+### 6.1 Operators
+- operator_id
+- operator_name
+- registration_number
+- licence_number
+- licence_status
+- contact_details
+- created_at
+
+### 6.2 Users
+- user_id
+- operator_id
+- full_name
+- email
+- phone_number
+- password_hash
+- role
+- account_status
+
+### 6.3 Parcels
+- parcel_id
+- operator_id
+- tracking_number
+- sender_reference
+- receiver_reference
+- origin
+- destination
+- service_type
+- declared_delivery_commitment
+- current_status
+- created_at
+
+### 6.4 Tracking Events
+- event_id
+- parcel_id
+- operator_id
+- event_type
+- event_description
+- event_timestamp
+- recorded_by
+- location_reference
+- synchronisation_status
+
+### 6.5 Licences
+- licence_id
+- operator_id
+- licence_number
+- issue_date
+- expiry_date
+- licence_status
+- last_verified_at
+
+### 6.6 Complaints
+- complaint_id
+- parcel_id
+- customer_reference
+- complaint_type
+- complaint_description
+- evidence_reference
+- complaint_status
+- resolution_date
+
+### 6.7 Notifications
+- notification_id
+- recipient_reference
+- parcel_id
+- notification_channel
+- notification_type
+- delivery_status
+- created_at
+
+### 6.8 Compliance Alerts
+- alert_id
+- operator_id
+- parcel_id
+- alert_category
+- alert_reason
+- severity
+- supporting_event_reference
+- review_status
+- reviewed_by
+- created_at
+
+Additional tables will manage roles, permissions, audit logs, tenant configuration, API credentials and synchronisation records.
+
+# 7. SECURITY AND DATA PRIVACY
+
+Security will be incorporated throughout the system development lifecycle.
+
+### 7.1 Authentication and authorisation
+
+The platform will implement secure user authentication and role-based access control.
+
+Proposed roles include:
+
+- System Administrator.
+- MACRA Regulatory Officer.
+- Courier Operator Administrator.
+- Courier Agent.
+- Customer.
+
+Users will only access functions and information permitted by their assigned roles.
+
+### 7.2 Data protection
+
+The system will implement:
+
+- Encryption in transit using HTTPS/TLS.
+- Encryption of sensitive stored information.
+- Secure password hashing.
+- Secure API authentication.
+- Tenant-level data separation.
+- Session management.
+- Access logging.
+- Regular backups.
+- Data-retention controls.
+
+### 7.3 Audit trails
+
+Important activities will be recorded to provide accountability and traceability.
+
+Audit records will include:
+
+- User identification.
+- Activity performed.
+- Timestamp.
+- Affected record.
+- Previous and updated values where applicable.
+- Relevant access or transaction information.
+
+### 7.4 Privacy management
+
+Personal information will only be collected and processed for defined operational and regulatory purposes.
+
+The platform will apply data minimisation, controlled access and appropriate retention policies.
+
+Customer notification preferences and consent records will be maintained where required.
+
+# 8. API INTEGRATION STRATEGY
+
+The system will use versioned APIs to support interoperability.
+
+Proposed endpoints include:
+
+- POST /api/v1/parcels
+- GET /api/v1/parcels/{trackingNumber}
+- POST /api/v1/tracking-events
+- GET /api/v1/operators
+- GET /api/v1/licensing/{operatorId}
+- POST /api/v1/complaints
+- GET /api/v1/compliance/alerts
+
+All endpoints will require appropriate authentication and authorisation.
+
+The API integration layer will support validation, structured error responses, logging, rate limiting and duplicate-request protection.
+
+CSV integration will provide an alternative for operators with limited technical capacity.
+
+# 9. OFFLINE SYNCHRONISATION DESIGN
+
+The mobile application will be designed around an offline-first operating model.
+
+Parcel events recorded without internet access will be stored locally in an encrypted database.
+
+Each event will have a unique identifier and timestamp.
+
+When internet connectivity becomes available, the application will transmit queued events to the central API.
+
+The server will validate each event before processing it.
+
+Duplicate submissions will be identified using event identifiers and idempotency controls.
+
+The application will display synchronisation states to agents, including:
+
+- Pending.
+- Synchronising.
+- Successfully synchronised.
+- Failed.
+- Requires attention.
+
+This approach will reduce data loss and improve operational continuity in areas with unreliable connectivity.
+
+# 10. IMPLEMENTATION METHODOLOGY
+
+The project will use an iterative development approach.
+
+## Phase 1: Requirements and System Design
+
+- Stakeholder and user requirements analysis.
+- Functional and non-functional requirements.
+- Database design.
+- Architecture design.
+- User interface prototyping.
+- Security planning.
+
+## Phase 2: Core Backend Development
+
+- Database implementation.
+- Authentication and permissions.
+- Operator management.
+- Parcel registration.
+- Tracking event management.
+- Core API development.
+
+## Phase 3: Mobile and Offline Development
+
+- Android agent application.
+- QR and barcode scanning.
+- Offline storage.
+- Background synchronisation.
+- Proof-of-delivery functionality.
+
+## Phase 4: Consumer and Regulatory Modules
+
+- Consumer tracking portal.
+- Notification services.
+- Operator management portal.
+- MACRA dashboard.
+- Compliance monitoring.
+
+## Phase 5: AI and Integration
+
+- AI chatbot integration.
+- Identity verification workflows.
+- Explainable alert generation.
+- External API integration.
+- CSV integration.
+
+## Phase 6: Testing, Deployment and Handover
+
+- Functional testing.
+- Integration testing.
+- Security testing.
+- Performance testing.
+- User acceptance testing.
+- Technical documentation.
+- Deployment and formal handover.
+
+# 11. TESTING AND QUALITY ASSURANCE
+
+The project will implement a structured quality assurance process.
+
+### Functional testing
+
+Confirm that each module performs its intended functions.
+
+### Integration testing
+
+Confirm that the Android application, backend, database, customer portal and regulatory dashboard communicate correctly.
+
+### Offline testing
+
+Test the recording, queuing and synchronisation of events under interrupted network conditions.
+
+### Security testing
+
+Evaluate authentication, access permissions, tenant isolation and API security.
+
+### Performance testing
+
+Assess system responsiveness and the ability to process concurrent operational requests.
+
+### User acceptance testing
+
+Conduct practical testing using representative courier operator, customer and regulatory workflows.
+
+All critical issues identified during testing will be documented, prioritised and resolved before formal acceptance.
+
+# 12. PROJECT MANAGEMENT AND TEAM STRUCTURE
+
+The project will be implemented by a multidisciplinary team of up to five members.
+
+| Role | Key Responsibility |
+|---|---|
+| Team Lead / Systems Analyst | Project coordination, requirements and architecture |
+| Backend and Database Engineer | Backend services, APIs and database |
+| Mobile Application Developer | Android application and offline functionality |
+| Frontend and UI/UX Developer | Web applications and regulatory dashboard |
+| AI, Integration and Cybersecurity Engineer | AI services, integrations and security |
+
+The team will use GitHub for source-code management and collaborative development.
+
+Regular progress reviews, task tracking, code reviews and documented testing will be used to maintain development quality.
+
+# 13. PROJECT OUTPUTS AND DELIVERABLES
+
+The proposed project will produce:
+
+1. A functional Android courier agent application.
+2. A secure multi-tenant backend.
+3. A central parcel-management database.
+4. QR and barcode tracking functionality.
+5. An offline synchronisation mechanism.
+6. A courier operator management portal.
+7. A consumer parcel-tracking interface.
+8. An API integration framework.
+9. An AI-assisted customer support chatbot.
+10. A notification and compliance alert engine.
+11. A MACRA regulatory dashboard.
+12. Technical documentation and deployment materials.
+13. Testing and validation reports.
+14. User training and formal handover documentation.
+
+The final deliverables will be aligned with the approved technical requirements and acceptance criteria.
+
+# 14. EXPECTED OUTCOMES AND IMPACT
+
+## Benefits to MACRA
+
+- Improved regulatory visibility.
+- Better operator compliance monitoring.
+- More structured reporting.
+- Improved identification of potential service violations.
+- Better access to operational and performance information.
+
+## Benefits to Courier Operators
+
+- Reduced manual reporting.
+- Improved parcel visibility.
+- Better delivery management.
+- More reliable tracking records.
+- Improved operational reporting.
+
+## Benefits to Consumers
+
+- More transparent parcel tracking.
+- Timely delivery notifications.
+- Easier complaint submission.
+- Better access to delivery information.
+- Improved accountability.
+
+## National Impact
+
+ParcelLink Malawi will contribute towards digital transformation in Malawi's postal and courier sector by improving information accessibility, operational efficiency and consumer protection.
+
+# 15. SUSTAINABILITY AND FUTURE DEVELOPMENT
+
+The platform will be designed to support long-term operation and expansion.
+
+Its modular architecture will allow additional services and operators to be onboarded without redesigning the entire platform.
+
+Potential future enhancements include:
+
+- Advanced delivery-route optimisation.
+- More sophisticated fraud and anomaly detection.
+- Additional local-language support.
+- Enhanced operator performance analytics.
+- Expanded consumer self-service functionality.
+- Integration with other authorised digital services.
+
+Any future commercial deployment or subscription arrangements will be subject to MACRA's approval, applicable procurement requirements and agreed operational arrangements.
+
+# 16. CONCLUSION
+
+ParcelLink Malawi presents a practical and integrated approach to modernising postal and courier regulatory information management in Malawi.
+
+By combining offline-capable parcel capture, secure multi-tenant infrastructure, interoperable APIs, consumer tracking, automated notifications and explainable regulatory intelligence, the proposed platform seeks to address the operational and regulatory challenges outlined in the DPCRIS challenge.
+
+Our team is committed to developing a reliable, secure and user-friendly solution that supports MACRA's regulatory mandate while improving the experience of courier operators and consumers.
+
+We believe that ParcelLink Malawi can contribute meaningfully towards a more transparent, connected and digitally enabled postal and courier ecosystem in Malawi.
+
+---
+
+# 17. TEAM MEMBER DETAILS AND DECLARATION
+
+| No. | Name | Role | Contact |
+|---|---|---|---|
+| 1 | Hassan Zamin | Team Lead / Systems Analyst | [Insert] |
+| 2 | [Full Name] | Backend / Database Engineer | [Insert] |
+| 3 | [Full Name] | Mobile Developer | [Insert] |
+| 4 | [Full Name] | Frontend Developer | [Insert] |
+| 5 | [Full Name] | AI / Integration / Security Engineer | [Insert] |
+
+### Team Declaration
+
+We, the undersigned members of the ParcelLink Malawi Innovation Team, confirm our willingness to participate in the 2026 Build Digital Innovation Challenge.
+
+We confirm that the information provided in this proposal is accurate to the best of our knowledge and that we agree to comply with the challenge terms and conditions.
+
+We understand that our participation is subject to the eligibility requirements and formal acceptance by MACRA.
+
+**Signatures:**
+
+1. Name: __________________ Signature: __________________ Date: __________
+
+2. Name: __________________ Signature: __________________ Date: __________
+
+3. Name: __________________ Signature: __________________ Date: __________
+
+4. Name: __________________ Signature: __________________ Date: __________
+
+5. Name: __________________ Signature: __________________ Date: __________

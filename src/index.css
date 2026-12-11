@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --logo-navy: #005288;
+    --logo-cerulean: #0095D9;
+    --logo-teal: #00A8A8;
+    --surface-canvas: #F6F9FC;
+    --surface-tint: #EFF6FB;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem; /* 15px comfortable base */
+    line-height: 1.55;
+    background-color: var(--surface-canvas);
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Logo three-tone accent rule echoing the isometric cube faces */
+.logo-accent-bar {
+  background: linear-gradient(90deg, #005288 0%, #0095D9 52%, #00A8A8 100%);
+}

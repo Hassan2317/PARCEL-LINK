@@ -1,0 +1,6 @@
+{
+  "name": "ParcelLink Malawi — DPCRIS",
+  "description": "Integrated Digital Postal and Courier Management and Regulatory Intelligence Platform for MACRA, connecting field agents, multi-tenant courier operators, consumers, and national regulatory oversight.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
